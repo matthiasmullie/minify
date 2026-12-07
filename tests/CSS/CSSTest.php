@@ -1037,6 +1037,15 @@ margin-left: calc(20px + var(--some-var));
             '@import url(../source/some-file.css?some=param);',
         );
 
+        // https://github.com/matthiasmullie/minify/issues/461
+        $tests[] = array(
+            array(
+                $source . '/one-character.css' => '.a{background:url(a)}.b{background:url("b")}.c{background:url(\'c\')}.d{background:url(#d)}',
+            ),
+            $target . '/one-character.css',
+            '.a{background:url(../source/a)}.b{background:url(../source/b)}.c{background:url(../source/c)}.d{background:url(#d)}',
+        );
+
         $sourceRelative = 'tests/CSS/sample/convert_relative_path/source';
         $targetRelative = 'tests/CSS/sample/convert_relative_path/target';
 
