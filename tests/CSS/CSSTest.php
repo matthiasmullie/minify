@@ -728,6 +728,14 @@ body{
             'p{color:red};@import "http://minify.dev/?a=1&amp;b=some/*lala*/thing"',
             '@import "http://minify.dev/?a=1&amp;b=some/*lala*/thing";p{color:red}',
         );
+        $tests[] = array(
+            '@charset "UTF-8";@import url(a.css);@layer base{p{color:red}}',
+            '@import url(a.css);@charset "UTF-8";@layer base{p{color:red}}',
+        );
+        $tests[] = array(
+            '@layer reset;@import url(a.css);p{color:red}',
+            '@import url(a.css);@layer reset;p{color:red}',
+        );
 
         // https://github.com/matthiasmullie/minify/issues/216
         $tests[] = array(
