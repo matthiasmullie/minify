@@ -796,7 +796,12 @@ class CSS extends Minify
     protected function extractMath()
     {
         $functions = array('calc', 'clamp', 'min', 'max');
-        $pattern = '/\b(' . implode('|', $functions) . ')(\(.+?)(?=$|;|})/m';
+        // the `s` modifier lets `.` span newlines, so math expressions that
+        // wrap across multiple lines (e.g. when a `+`/`-` operator ends up on
+        // another line than its operand) are still captured as a whole; without
+        // it, such expressions would not be extracted and the required
+        // whitespace around `+`/`-` would be stripped, producing invalid CSS
+        $pattern = '/\b(' . implode('|', $functions) . ')(\(.+?)(?=$|;|})/s';
 
         // PHP only supports $this inside anonymous functions since 5.4
         $minifier = $this;
@@ -821,10 +826,14 @@ class CSS extends Minify
                 }
             }
 
-            // now that we've figured out where the calc() starts and ends, extract it
+            // now that we've figured out where the calc() starts and ends, extract it;
+            // collapse any internal whitespace (e.g. newlines from source formatting)
+            // to single spaces so the stored expression stays valid & minimal while
+            // preserving the whitespace that is significant around `+` and `-`
             $count = count($minifier->extracted);
             $placeholder = 'math(' . $count . ')';
-            $minifier->extracted[$placeholder] = $function . '(' . trim(substr($expr, 1, -1)) . ')';
+            $inner = preg_replace('/\s+/', ' ', substr($expr, 1, -1));
+            $minifier->extracted[$placeholder] = $function . '(' . trim($inner) . ')';
 
             // and since we've captured more code than required, we may have some leftover
             // calc() in here too - go recursive on the remaining but of code to go figure
