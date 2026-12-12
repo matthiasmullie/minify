@@ -836,6 +836,18 @@ font-size: calc(var(--headlineFontSize));',
             '*{margin-left:calc(0.5rem * calc(1 - var(--space-x-reverse)))}',
         );
 
+        // https://github.com/matthiasmullie/minify/issues/450
+        // math expressions wrapping across multiple lines must keep the
+        // whitespace that is required around `+` & `-` operators
+        $tests[] = array(
+            ".link {\n    padding-right: calc(\n        30px +\n            var(--nav-link-padding, 10px)\n    );\n}",
+            '.link{padding-right:calc(30px + var(--nav-link-padding, 10px))}',
+        );
+        $tests[] = array(
+            "a{width: clamp(\n    2.5rem,\n    1rem + 4vw,\n    4rem\n)}",
+            'a{width:clamp(2.5rem, 1rem + 4vw, 4rem)}',
+        );
+
         // https://github.com/matthiasmullie/minify/issues/349
         $tests[] = array(
             '.space-x-4 > :not([hidden]) ~ :not([hidden]) {
