@@ -1449,6 +1449,23 @@ return browser},}",
             $content = trim(file_get_contents($file));
             $tests[] = array($content, $content);
         }
+        $tests[] = array(
+            'x = /a  b/ === y',
+            'x=/a  b/===y',
+        );
+        $tests[] = array(
+            'x = /a  b/ ?? y',
+            'x=/a  b/??y',
+        );
+        $tests[] = array(
+            'x = /a  b/ in y',
+            'x=/a  b/ in y',
+        );
+        $tests[] = array(
+            'x = /a  b/g instanceof RegExp',
+            'x=/a  b/g instanceof RegExp',
+        );
+
         // update tests' expected results for cross-system compatibility
         foreach ($tests as &$test) {
             if (!empty($test[1])) {
