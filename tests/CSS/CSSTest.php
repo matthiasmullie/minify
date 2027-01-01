@@ -772,6 +772,20 @@ body{font-family:sans-serif}',
             '@import url(http://minify.dev/?a=1&amp;b=some/*lala*/thing);p{color:red}body{font-family:sans-serif}',
         );
 
+        // conditions of an import should stay with it when it's moved to the top
+        $tests[] = array(
+            '@import url("http://minify.dev/print.css") print;
+p{color:red}',
+            '@import url(http://minify.dev/print.css) print;p{color:red}',
+        );
+        $tests[] = array(
+            'p{color:red}
+@import "http://minify.dev/a.css" layer(base) supports(display: grid) screen and (min-width: 10px);
+@import url(http://minify.dev/b.css);
+body{font-family:sans-serif}',
+            '@import "http://minify.dev/a.css" layer(base) supports(display:grid) screen and (min-width:10px);@import url(http://minify.dev/b.css);p{color:red}body{font-family:sans-serif}',
+        );
+
         // https://github.com/matthiasmullie/minify/issues/259
         $tests[] = array(
             '#layout-newsletter-change .unsubscribe :checked + label .circle, #layout-newsletter-change .pause : checked + label .circle { color: white }',
